@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff; --soft: #f8f4f2; --card: #ffffff; --ink: #161213; --muted: #857a7c; --line: #ece4e2; --tile: #fbf9f8;
+  --rose: #ec6a82; --gold: #b8915a;
+  --f-display: "Cormorant Garamond", serif; --f-body: "Poppins", sans-serif;
+}
+.dark { --bg: #0e0b0c; --soft: #171213; --card: #1a1516; --ink: #f4ecea; --muted: #a99c9e; --line: #2e2628; --tile: #e9e2df; --gold: #d7b47c; }
+[lang="ar"] { --f-display: "El Messiri", serif; --f-body: "Tajawal", sans-serif; }
+[lang="ar"] * { letter-spacing: 0 !important; }
+
+@theme inline {
+  --color-bg: var(--bg); --color-soft: var(--soft); --color-card: var(--card); --color-ink: var(--ink);
+  --color-muted: var(--muted); --color-line: var(--line); --color-tile: var(--tile); --color-rose: var(--rose); --color-gold: var(--gold);
+  --font-display: var(--f-display); --font-body: var(--f-body);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); transition: background .6s, color .6s; overflow-x: clip; }
+button, a { cursor: pointer; }
+section[id] { scroll-margin-top: 80px; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+/* scroll reveals */
+.reveal { opacity: 0; transform: translateY(50px); filter: blur(8px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1), filter 1s; }
+.reveal.in { opacity: 1; transform: none; filter: none; }
+.wipe { clip-path: inset(12% 12% 12% 12% round 4px); transition: clip-path 1.4s cubic-bezier(.7,0,.2,1); }
+.wipe.in { clip-path: inset(0 0 0 0); }
+
+/* hero */
+.slide img { transform: scale(1.14); transition: transform 8s cubic-bezier(.2,.6,.3,1); }
+.slide.on img { transform: scale(1); }
+.line { display: block; overflow: hidden; padding-block: .06em; }
+.line > span { display: block; transform: translateY(115%); transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
+.slide.on .line > span { transform: none; }
+.slide:not(.on) .line > span, .slide:not(.on) .fade { opacity: 0; transition: opacity .25s, transform 0s .3s; }
+.slide:not(.on) p:first-child { opacity: 0; }
+.slide .fade { opacity: 0; transform: translateY(20px); transition: .9s .2s; }
+.slide.on .fade { opacity: 1; transform: none; transition-delay: .8s; }
+
+@keyframes progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-14px) rotate(3deg) } }
+@keyframes marquee { to { transform: translateX(-50%) } }
+@keyframes curtain { 0%,65% { transform: translateY(0) } 100% { transform: translateY(-101%); visibility: hidden } }
+@keyframes intro { from { opacity: 0; letter-spacing: .9em; filter: blur(10px) } to { opacity: 1; letter-spacing: .4em; filter: blur(0) } }
+@keyframes petal { 0% { transform: translate3d(0,-10vh,0) rotate(0); opacity: 0 } 15% { opacity: .7 } 100% { transform: translate3d(8vw,100vh,0) rotate(540deg); opacity: 0 } }
+@keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.96) } to { opacity: 1; transform: none } }
+.float { animation: float 7s ease-in-out infinite; }
+.pop { animation: pop .45s cubic-bezier(.2,.8,.2,1) both; }
+.marquee { animation: marquee 30s linear infinite; }
+.curtain { animation: curtain 2.3s cubic-bezier(.8,0,.2,1) forwards; }
+.intro { animation: intro 1.4s ease-out both; }
+.petal { position: absolute; top: 0; width: 12px; height: 16px; border-radius: 80% 0 80% 0; background: linear-gradient(135deg,#ffd0d8,#ec6a82); animation: petal linear infinite; pointer-events: none; }
+
+.shine { position: relative; overflow: hidden; }
+.shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #ffffff66 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s; pointer-events: none; }
+.shine:hover::after { transform: translateX(120%); }
+
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .petal, .curtain { display: none; }
+}
