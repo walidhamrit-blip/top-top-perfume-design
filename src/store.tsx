@@ -28,11 +28,11 @@ function useSaved<V>(key: string, initial: V) {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useSaved<Lang>("argima-lang", "en");
-  const [dark, setDark] = useSaved("argima-dark", false);
-  const [currency, setCurrency] = useSaved<Currency>("argima-cur", "EUR");
-  const [cart, setCart] = useSaved<Record<string, number>>("argima-cart", {});
-  const [wish, setWish] = useSaved<string[]>("argima-wish", []);
+  const [lang, setLang] = useSaved<Lang>("zina-lang", "en");
+  const [dark, setDark] = useSaved("zina-dark", false);
+  const [currency, setCurrency] = useSaved<Currency>("zina-cur", "EUR");
+  const [cart, setCart] = useSaved<Record<string, number>>("zina-cart", {});
+  const [wish, setWish] = useSaved<string[]>("zina-wish", []);
   const [panel, setPanel] = useState<Store["panel"]>(null);
   const [quick, setQuick] = useState<Product | null>(null);
   const [toast, setToast] = useState("");
