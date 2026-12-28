@@ -42,7 +42,7 @@ export default function Footer() {
             {[["about", t.about], ["shop", t.shop], ["blog", t.blog], ["contact", t.contact]].map(([id, l]) => <a key={id} href={`#${id}`} className="hover:text-rose">{l}</a>)}
           </nav>
         </div>
-        <p className="border-t border-white/10 py-4 text-center text-[11px]">© {new Date().getFullYear()} ARGIMA — {t.rights}</p>
+        <p className="border-t border-white/10 py-4 text-center text-[11px]">© {new Date().getFullYear()} ZINA — {t.rights}</p>
       </div>
     </footer>
   );

@@ -14,7 +14,7 @@ export default function App() {
     <StoreProvider>
       <div aria-hidden dir="ltr" className="curtain fixed inset-0 z-[80] flex items-center justify-center bg-[#120e0f]">
         <div className="text-center text-white">
-          <p className="intro font-display text-5xl font-semibold md:text-7xl">ARGIMA</p>
+          <p className="intro font-display text-5xl font-semibold md:text-7xl">ZINA</p>
           <p className="mt-3 text-[10px] uppercase tracking-[.5em] text-[#d7b47c]">Maison de beauté</p>
         </div>
       </div>

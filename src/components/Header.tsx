@@ -5,7 +5,7 @@ import { Icon, Leaf } from "./ui";
 
 export const Logo = ({ light = false }) => (
   <a href="#home" dir="ltr" className={`flex items-center gap-1 font-display text-2xl font-bold tracking-[.14em] sm:text-3xl ${light ? "text-white" : ""}`}>
-    <Leaf className="h-6 w-6 text-rose sm:h-7 sm:w-7" />ARGIMA
+    <Leaf className="h-6 w-6 text-rose sm:h-7 sm:w-7" />ZINA
   </a>
 );
 
